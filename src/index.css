@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* HIGH-FIDELITY PRINT STYLING SYSTEM FOR PDF EXPORTS */
+@media print {
+  /* Set base paper backgrounds and solid dark colors */
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0d1321 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Clear default print margins so custom structures align symmetrically */
+  @page {
+    margin: 1.6cm 1.6cm 1.6cm 1.6cm;
+    size: letterportrait;
+  }
+
+  /* Completely eliminate non-printable objects */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Remap primary grids and layout wrappers to be full-width blocks */
+  main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .lg\:col-span-12, .lg\:col-span-5 {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Remove background filters and card boundaries */
+  .print-document-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Flatten and style the academic document container */
+  .print-document-sheet {
+    background-color: #ffffff !important;
+    color: #0d1321 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  /* Force strong contrast colors on printable sheets */
+  .print-document-sheet h1,
+  .print-document-sheet h2,
+  .print-document-sheet h3 {
+    color: #111827 !important;
+    font-weight: 800 !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-document-sheet p,
+  .print-document-sheet li,
+  .print-document-sheet span {
+    color: #374151 !important;
+  }
+
+  /* Style appendix tables with clean solid borders on print */
+  .print-document-sheet table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-document-sheet th {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb !important;
+    font-weight: bold !important;
+  }
+
+  .print-document-sheet td {
+    border: 1px solid #e5e7eb !important;
+    color: #374151 !important;
+  }
+
+  /* Prevent page-breaks in the middle of active sections */
+  .print-document-sheet > div {
+    page-break-inside: avoid !important;
+  }
+
+  /* Ensure text formatting wraps correctly and lines are fully clean */
+  pre, code {
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+    border: 1px solid #e5e7eb !important;
+    background-color: #fafafa !important;
+    color: #111827 !important;
+  }
+}
+

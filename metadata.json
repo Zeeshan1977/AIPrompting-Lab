@@ -1,0 +1,6 @@
+{
+  "name": "AI Prompting Lab Companion",
+  "description": "An interactive environment for executing Panaversity AI-101 prompting examples, experimenting with parameters, and building the deliverable lab report.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
